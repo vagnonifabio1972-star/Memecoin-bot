@@ -1,0 +1,1 @@
+2026-12-12T23:08:37+01:00 | ciclo 9 | candidati 83 | veti 72 | segnali 0 | ingressi 0 | uscite 0 | scaduti 0 | recupero 0 | equity 400.00 EUR | cassa 400.00 | posizioni 0

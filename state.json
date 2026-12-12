@@ -1,0 +1,41 @@
+{
+ "version": 1,
+ "capital": 400.0,
+ "cash": 400.0,
+ "fees": 0.0,
+ "positions": [],
+ "closed": [],
+ "fills": [],
+ "days": {
+  "2026-12-12": {
+   "candidates": 323,
+   "vetoed": {
+    "eta_pool": 203,
+    "liquidita": 88,
+    "prezzo_fermo": 3,
+    "prezzo_zero": 5,
+    "volume24h": 9,
+    "ticker_copiato": 1,
+    "segnale_duplicato": 1,
+    "eta_sconosciuta": 3
+   },
+   "signals": 3,
+   "entries": 0,
+   "expired": 0,
+   "realized_eur": 0.0,
+   "exits": 0,
+   "no_signal": 11
+  }
+ },
+ "seen": {},
+ "cycles": 9,
+ "last_cycle": "2026-12-12T23:08:37+01:00",
+ "last_cycle_ts": 1797113317.29267,
+ "fx_last": 1.0783005517245625,
+ "paused_reason": null,
+ "signals_at": {
+  "3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump": 1797096154.8154855
+ },
+ "last_api_errors": {},
+ "fx_src": "coinbase"
+}

@@ -1,0 +1,11 @@
+# Log e file di processo: restano sulla macchina del job, non nel repository.
+logs/
+*.log
+nohup.out
+desk.pid
+desk.lock
+state.json.tmp
+__pycache__/
+*.py[cod]
+.venv/
+venv/
