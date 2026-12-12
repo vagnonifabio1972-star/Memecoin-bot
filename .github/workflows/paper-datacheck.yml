@@ -1,0 +1,59 @@
+# Controllo dati, soldi finti: legge solo barre 1h da Yahoo con lo stesso codice di paper.py.
+# Nessun ordine, nessun secret, nessuno stato scritto.
+name: Paper data check
+
+on:
+  push:
+    paths:
+      - "paper/**"
+      - ".github/workflows/paper-datacheck.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bars:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: paper/requirements.txt
+
+      - name: Dipendenze
+        run: pip install -r paper/requirements.txt
+
+      - name: Barre 1h (paper.fetch_bars)
+        working-directory: paper
+        run: |
+          python - <<'PY'
+          import sys
+          import paper
+
+          tickers = ("BTC-EUR", "AAPL", "VWCE.DE", "EURUSD=X")
+          failed = False
+          now = paper.now_utc()
+          for tk in tickers:
+              try:
+                  df = paper.fetch_bars(tk)
+                  last = df.index[-1]
+                  age_min = (now - last.to_pydatetime()).total_seconds() / 60
+                  close = float(df.Close.iloc[-1])
+                  print(f"{tk} rows={len(df)} last={last.isoformat()} close={close:.6g} age_min={age_min:.0f}", flush=True)
+                  if len(df) < 30:
+                      print(f"{tk} FAIL poche righe", flush=True)
+                      failed = True
+                  # Crypto è 24/7: una barra più vecchia di 3 ore non è un dato utilizzabile.
+                  if tk == "BTC-EUR" and age_min > 180:
+                      print(f"{tk} FAIL dato troppo vecchio", flush=True)
+                      failed = True
+              except Exception as e:
+                  failed = True
+                  print(f"{tk} FAIL {type(e).__name__}: {e}", flush=True)
+          sys.exit(1 if failed else 0)
+          PY

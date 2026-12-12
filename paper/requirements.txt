@@ -1,0 +1,6 @@
+# Versioni che hanno letto le barre 1h (yfinance 1.8 usa curl_cffi, niente proxy).
+yfinance==1.8.0
+curl_cffi==0.17.1
+pandas==3.1.2
+numpy==2.5.5
+requests==2.34.2

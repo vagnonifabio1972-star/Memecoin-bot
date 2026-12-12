@@ -4,6 +4,8 @@ logs/
 nohup.out
 desk.pid
 desk.lock
+paper.pid
+paper.lock
 state.json.tmp
 __pycache__/
 *.py[cod]
