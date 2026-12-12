@@ -1,56 +1,49 @@
-# Paper trading LIVE — Fabio Vagnoni (SOLO SOLDI FINTI)
-Nessun ordine reale, nessun collegamento a broker. Avviato il 4/12/2026 alle 22:06 (ora italiana).
+# Paper trading — solo soldi finti
 
-## Comandi
-    /home/box/trade-bot-paper/watchdog.sh                       # avvia se fermo, altrimenti dice "in esecuzione" (riprende da state.json)
-    /home/box/trade-bot-paper/venv/bin/python /home/box/trade-bot-paper/report.py            # report di oggi in italiano
-    /home/box/trade-bot-paper/venv/bin/python /home/box/trade-bot-paper/report.py --data 2026-12-07
-    tail -f /home/box/trade-bot-paper/logs/paper.log             # log dei cicli
-    kill $(cat /home/box/trade-bot-paper/paper.pid)              # ferma il loop (lo stato resta)
-Ripartire da zero: fermare il loop, spostare state.json altrove, lanciare watchdog.sh.
+Simulazione con **400 € finti**. Non c'è un broker, non ci sono chiavi e non parte nessun ordine vero.
+I prezzi arrivano da Yahoo Finance (barre di 1 ora) e, per le crypto, dallo spot di Coinbase se è vicino a Yahoo.
 
-## File
-- `paper.py` loop live (bot: DataFeed, Scanner, RiskManager, ExitManager, Accountant). Usa `bots.py` (copia da ../trade-bot-sim).
-- `state.json` stato persistente (cassa, posizioni aperte con entrata/stop/obiettivi, chiuse, ordini, equity a ogni ciclo, errori dati, daily = limite di perdita giornaliera). Scrittura atomica.
-- `paper.pid`, `paper.lock` (flock: impossibile avere due istanze), `logs/paper.log`, `logs/watchdog.log`, `logs/nohup.out`.
-- `test_catchup.py` test sintetici del recupero barre perse (stop su barra persa, stessa barra stop+obiettivo, barra dell'ingresso, ordine globale dei posti, finestra 7 giorni, nessun recupero a cicli regolari). `state.backup-AAAAMMGG.json` e `backups/` = copie di sicurezza prima delle modifiche.
-- `test_replay.py` riesegue il codice live sulle ultime barre 1h reali in uno stato temporaneo; `test_exits.py` test sintetico delle uscite (solo logica).
+È un bot a parte rispetto al desk delle meme coin, che resta nella cartella principale.
+
+## Come gira
+Il file `.github/workflows/paper.yml` parte da solo ogni 15 minuti (`*/15 * * * *`, orario UTC) e si può lanciare a mano da Actions → Paper (simulazione) → Run workflow.
+
+Ogni corsa fa `python paper/paper.py --once`: un solo ciclo. Se dall'ultimo ciclo sono passati più di 15 minuti, il programma rielabora le barre da 1 ora perse (stop e obiettivi; nella stessa barra vince lo stop). GitHub a volte ritarda il cron: quel recupero copre il buco.
+
+Se qualcosa è cambiato, salva `paper/state.json` e `paper/last_run.txt` con l'utente `github-actions[bot]`. Lo storico del patrimonio in `equity` resta degli ultimi 30 giorni circa. Ordini, posizioni e operazioni chiuse restano tutti, perché il report li usa.
+
+`python paper/paper.py --loop` ripete il ciclo sul computer. Su GitHub non serve.
+
+## Come leggere il risultato
+- `paper/last_run.txt`: una riga sull'ultimo ciclo (patrimonio, cassa, posizioni, blocco).
+- `python paper/report.py` dalla cartella del repository, oppure `python report.py --data 2026-12-12` da dentro `paper`: riepilogo in italiano.
+
+In `paper/state.json`:
+- `cash`: euro finti ancora liquidi. `capital`: 400 € di partenza. `fees`: commissioni finora.
+- `positions`: operazioni aperte (prezzo, stop, obiettivi). Lista vuota = nessuna posizione.
+- `closed`: operazioni chiuse, con `pnl_eur`.
+- `orders`: acquisti e vendite simulati.
+- `last_cycle`: orario italiano dell'ultimo ciclo. `cycles`: quanti cicli ha fatto.
+- `daily`: limite di perdita del giorno (ora di Roma). `blocked: true` = oggi non compra più.
 
 ## Regole
-- Capitale virtuale 400 € in un'unica cassa; max 100 € per operazione (99 € investiti + 1 € commissione); max 4 posizioni; una sola posizione per titolo; min 50 € di cassa per aprire.
-- Universo: crypto BTC-EUR, ETH-EUR, SOL-EUR (24/7); azioni AAPL, NVDA, MSFT, AMZN, TSLA (USD, convertite con EURUSD=X; 15:30-22:00 ora italiana); ETF Xetra VWCE.DE, SXRV.DE (Nasdaq-100), IS3N.DE (EM) (9:00-17:30).
-- Barre: 1 ora (Yahoo, storico 60 gg). Ciclo ogni 15 minuti.
-- Ingresso (Scanner): sulla barra 1h appena CHIUSA, chiusura = massimo delle ultime 20 barre 1h e sopra la media mobile di 50 barre 1h. Segnale valutato una volta per barra; acquisto al prezzo corrente + slippage. Se più segnali, priorità a chi è più sopra la media.
-  Perché 20/50 su 1h: per le azioni ≈ 3 / 7 giorni di borsa, per le crypto ≈ 20 / 50 ore: abbastanza veloce ("dinamismo") senza reagire al rumore dei 15 minuti, e coerente col backtest giornaliero 20/50.
-- Stop iniziale: entrata − max(2×ATR(14) su 1h, distanza minima). Distanza minima: crypto 4%, azioni 3%, ETF 2% — 2×ATR orario da solo sarebbe ~1-2%, troppo vicino rispetto ai costi (4 € a giro = 4% su 100 €).
-- Dopo la prima vendita parziale: stop a pareggio (entrata + 2 € di commissioni sulla quantità rimasta). Poi trailing max(2×ATR, distanza minima) sotto la chiusura 1h più alta; lo stop non scende mai.
-- Vendite a scaglioni: crypto e azioni 50% a +10%, 25% a +20%; ETF 50% a +5%, 25% a +10%; ultimo 25% solo con il trailing.
-- Stop e obiettivi controllati a ogni ciclo (15 min) sul prezzo corrente, solo con mercato aperto e dato fresco (≤ 90 min); se stop e obiettivo coincidono vale lo stop. Un'apertura sotto lo stop vende al primo prezzo disponibile.
-- Costi: 1 € per ordine, slippage 0,25% crypto / 0,10% azioni-ETF per ogni eseguito. Tasse: stima 26% sul realizzato netto positivo, solo nel report (non tolte dalla cassa).
-- Dati solo reali: Yahoo Finance (yfinance); per le crypto il prezzo spot è preso da Coinbase se entro il 5% da Yahoo. Se un dato manca o è vecchio, quel titolo salta il ciclo e l'errore va in log e in state.json. Se manca il cambio EURUSD, le azioni USA saltano il ciclo.
+- Massimo 100 € a operazione (99 investiti + 1 € di commissione), massimo 4 posizioni, una per titolo. Sotto 50 € di cassa non apre.
+- Titoli: BTC-EUR, ETH-EUR, SOL-EUR (sempre); AAPL, NVDA, MSFT, AMZN, TSLA (dollari, cambio EURUSD, borsa USA); ETF VWCE.DE, SXRV.DE, IS3N.DE (Xetra).
+- Compra quando la barra da 1 ora appena chiusa è il massimo delle ultime 20 e sta sopra la media di 50.
+- Stop iniziale: entrata meno il maggiore tra 2×ATR e una distanza minima (crypto 4%, azioni 3%, ETF 2%). Lo stop non scende mai.
+- Vendite a pezzi: crypto e azioni 50% a +10% e 25% a +20%; ETF 50% a +5% e 25% a +10%. L'ultimo 25% esce solo con lo stop.
+- Se in un giorno di Roma il patrimonio scende di **12 €** o più rispetto all'inizio della giornata, scatta il blocco: niente acquisti nuovi fino a domani. Le posizioni aperte restano seguite (stop, vendite, trailing).
+- Commissione 1 € a ordine. Slittamento 0,25% sulle crypto e 0,10% su azioni ed ETF. Le tasse al 26% sono solo una stima nel report, non escono dalla cassa.
 
-## Recupero barre perse (catch-up, dal 8/12/2026)
-Il computer viene sospeso quando nessun agente lo usa: il processo resta vivo (stesso pid) ma non fa nulla finché è congelato, quindi i cicli da 15 min saltano. Niente cron/routine extra (non pesano sul piano). Soluzione: a ogni ciclo, per ogni titolo, le barre 1h CHIUSE perse dall'ultima elaborata (`state.json → last_bar`) vengono rielaborate in ordine cronologico, tutti i titoli insieme (così i 4 posti sono assegnati come in diretta):
-- Solo barre in orario di mercato del titolo (crypto sempre), finestra massima 7 giorni (`CATCHUP_DAYS`).
-- Uscite sulle posizioni aperte: stop controllato sul MINIMO della barra, obiettivi sul MASSIMO; se nella stessa barra valgono entrambi, vale lo stop. Esecuzione allo stop (se la barra apre già sotto lo stop: all'apertura) o al prezzo dell'obiettivo, con slippage e 1 € di commissione. Trailing/breakeven aggiornati con la chiusura/ATR di quella barra, come nel ciclo live. La barra in cui è avvenuto l'acquisto (inizia prima dell'ingresso) non vale per le uscite.
-- Ingressi: segnale sulla chiusura della barra, acquisto alla chiusura + slippage, se c'è un posto libero (max 4) e almeno 50 € di cassa; a pari barra priorità al segnale più forte. L'ultima barra chiusa, se il titolo è negoziabile ora, resta al ciclo live normale (acquisto al prezzo corrente).
-- Ordini e posizioni creati dal recupero hanno l'orario storico della barra (fine barra, ora italiana) e il suffisso "(recupero)" nella causale, quindi il report li mostra nel giorno giusto.
-- Con cicli regolari (nessuna barra persa) il recupero non fa nulla: il comportamento resta quello di prima.
-- Limiti: dati orari Yahoo con buchi (barre mancanti) non possono essere recuperati; l'esecuzione intrabarra è approssimata (stop/obiettivo esattamente al livello, senza sapere l'ordine reale dei prezzi nella barra); le finestre già saltate PRIMA del 8/12/2026 sera (es. 7/12 20:21 → 8/12 20:15) non sono state rielaborate (ripartenza dall'ultima barra salvata).
+## Il computer di casa
+La copia sul box può essere ancora accesa e scrive il suo `state.json`, diverso da questo. Qui si parte dallo stato caricato il 12/12/2026 (cassa, BTC, ETH e SOL aperti, operazioni chiuse, blocco giornaliero).
 
-## Limite di perdita giornaliera (blocco giornaliero, dal 12/12/2026)
-- Costante `DAILY_LOSS_LIMIT_EUR = 12.0` in `paper.py`. Approvato da Fabio; solo soldi finti.
-- Per ogni giorno di calendario italiano (Europe/Rome) si registra l'equity di inizio giornata = ultima equity registrata del giorno precedente (alla prima attivazione: ultima equity salvata di un giorno precedente). Equity = cassa + posizioni valutate all'ultimo prezzo; le commissioni pagate sono già tolte dalla cassa.
-- Se l'equity scende di 12 € o più sotto quella di inizio giornata, scatta il **blocco giornaliero**: nessun NUOVO acquisto fino al giorno italiano successivo. Le posizioni aperte continuano a essere gestite normalmente (stop, vendite a scaglioni, pareggio, trailing). Il giorno dopo il bot riparte libero.
-- Controllo dopo le uscite e l'aggiornamento dei prezzi, prima dei nuovi ingressi, e di nuovo a fine ciclo. Vale anche nel recupero barre perse (`catch_up`): lì il giorno è quello dell'orario della barra (fine barra, ora italiana; una barra che finisce esattamente a mezzanotte appartiene al giorno che si chiude).
-- Un segnale saltato per il blocco non viene recuperato dopo: si compra solo se un segnale c'è ancora su una barra successiva, a blocco finito.
-- Stato in `state.json → daily` (day, start_equity, equity, loss, min_equity, blocked, blocked_at, limit_eur). Nel log: "nuovo giorno ...", "BLOCCO GIORNALIERO ...", "ingresso ... NON eseguito: blocco giornaliero", e in ogni riga di ciclo "blocco giornaliero ATTIVO/no". `report.py` mostra una riga con lo stato del blocco di oggi.
-- Test: `test_daily_limit.py` (soglia, cambio giorno a mezzanotte italiana, ciclo live, recupero nello stesso giorno e oltre mezzanotte). Scrive il log in una cartella temporanea.
+Quando vuoi un solo libro, ferma il loop sul box e non farlo ripartire:
 
-## Da tarare più avanti (non attivo)
-Su barre 1h un +10% è raro: la maggior parte delle uscite sarà di stop. Variante da valutare dopo qualche settimana: obiettivi più vicini (es. crypto/azioni +3%/+6%, ETF +1,5%/+3%) o un ingresso più selettivo. Il replay delle ultime settimane (test_replay.py, mercato in calo, nov 2026) ha chiuso quasi tutto in stop: −31% in 40 giorni, 41 € di commissioni.
+    kill $(cat /home/box/trade-bot-paper/paper.pid)
+
+Finché restano accesi tutti e due, i due stati divergono. GitHub non legge il file del box.
 
 ## Limiti
-- Festività non a calendario: gestite dal controllo "dato vecchio". Orari Xetra/USA fissi (niente pre/after-market).
-- Yahoo: quote ETF Xetra e azioni USA possono essere ritardate fino a ~15 min; l'ultima barra 1h è parziale.
-- Il loop gira sul box: se il box viene sostituito o riavviato, il processo si ferma → lanciare watchdog.sh (lo stato riprende da state.json). Non c'è cron sul box.
+Festività senza calendario: se il prezzo è vecchio, quel titolo salta il ciclo. Niente pre-mercato o after-hours.
+Yahoo a volte ritarda le azioni e gli ETF di circa 15 minuti. Se un dato manca, quel titolo salta il ciclo e l'errore finisce nel log e in `state.json` (ultimi 200).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Report in italiano del paper trading (soldi finti). Uso: ./venv/bin/python report.py [--data AAAA-MM-GG]"""
+"""Report in italiano del paper trading (soldi finti). Uso: python report.py [--data AAAA-MM-GG]"""
 import json, os, sys, argparse
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -53,7 +53,8 @@ print("(Simulazione: nessun ordine reale. Prezzi Yahoo Finance/Coinbase; ETF Xet
 # --- Meme coin (soldi finti): sezione separata, aggiunta il 12/12/2026. Non tocca i conti sopra. ---
 try:
     import subprocess as _sp
-    _mc = _sp.run([sys.executable, "/home/box/trade-bot-memecoin/mc_report.py", "--data", day], capture_output=True, text=True, timeout=60)
+    _mc_py = os.path.join(os.path.dirname(BASE), "mc_report.py")
+    _mc = _sp.run([sys.executable, _mc_py, "--data", day], capture_output=True, text=True, timeout=60)
     print("\n" + (_mc.stdout.strip() or ("Meme coin (soldi finti): report non disponibile. " + _mc.stderr.strip()[-200:])))
 except Exception as _e:
     print(f"\nMeme coin (soldi finti): report non disponibile ({_e})")

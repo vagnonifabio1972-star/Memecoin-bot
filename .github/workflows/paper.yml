@@ -1,0 +1,70 @@
+# Simulazione con soldi finti. Nessun broker, nessun secret, nessun ordine reale.
+# Il cron di GitHub è in UTC: ogni 15 minuti è lo stesso istante ovunque.
+# La giornata (limite di perdita) la calcola il programma in Europe/Rome.
+# Gruppo di concorrenza proprio: non si accavalla con se stesso e può girare insieme a desk.yml.
+name: Paper (simulazione)
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-trading
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TZ: Europe/Rome
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: paper/requirements.txt
+
+      - name: Dipendenze
+        run: pip install -r paper/requirements.txt
+
+      - name: Un ciclo
+        run: python paper/paper.py --once
+
+      - name: Salva stato se è cambiato
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper/state.json
+          if [ -f paper/last_run.txt ]; then git add paper/last_run.txt; fi
+          if git diff --cached --quiet; then
+            echo "Nessun cambiamento da salvare."
+            exit 0
+          fi
+          ciclo=$(python -c 'import json; print(json.load(open("paper/state.json")).get("cycles"))')
+          git commit -m "paper: aggiorna stato della simulazione (ciclo ${ciclo})"
+          n=0
+          while [ "$n" -lt 5 ]; do
+            n=$((n + 1))
+            if git pull --rebase origin main && git push origin HEAD; then
+              exit 0
+            fi
+            echo "Push non riuscito (tentativo ${n}), riprovo."
+            git rebase --abort 2>/dev/null || true
+            sleep $((n * 5))
+          done
+          echo "Impossibile pubblicare lo stato dopo 5 tentativi."
+          exit 1

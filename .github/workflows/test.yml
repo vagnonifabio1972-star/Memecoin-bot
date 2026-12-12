@@ -6,6 +6,8 @@ on:
       - "state.json"
       - "journal.jsonl"
       - "last_run.txt"
+      - "paper/state.json"
+      - "paper/last_run.txt"
   pull_request:
   workflow_dispatch:
 
@@ -25,3 +27,22 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
       - run: python -m unittest tests.test_desk
+
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: paper/requirements.txt
+      - run: pip install -r paper/requirements.txt
+      - name: Test paper (soldi finti)
+        working-directory: paper
+        run: |
+          python test_exits.py
+          python test_catchup.py
+          python test_daily_limit.py
+          python test_replay.py

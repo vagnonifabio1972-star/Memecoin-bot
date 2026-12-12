@@ -22,9 +22,11 @@ STATE = os.path.join(BASE, "state.json")
 PIDFILE = os.path.join(BASE, "paper.pid")
 LOCKFILE = os.path.join(BASE, "paper.lock")
 LOG = os.path.join(BASE, "logs", "paper.log")
+LAST_RUN = os.path.join(BASE, "last_run.txt")
 ROME = ZoneInfo("Europe/Rome")
 
 INTERVAL = 15 * 60          # secondi tra un ciclo e l'altro
+EQUITY_KEEP_DAYS = 30       # lo storico equity non serve al report: si tengono circa 30 giorni
 CAPITAL = 400.0
 MAX_OUTLAY = 100.0          # max 100 EUR per operazione, commissione d'acquisto inclusa (99 investiti + 1)
 MIN_OUTLAY = 50.0           # sotto questa cifra di cassa libera non si apre
@@ -60,6 +62,20 @@ log = logging.getLogger("paper")
 
 def now_utc(): return datetime.now(timezone.utc)
 def iso(dt): return dt.astimezone(ROME).isoformat(timespec="seconds")
+
+def gap_seconds(s, t):
+    """Secondi dall'ultimo ciclo salvato. None se non c'è ancora un ciclo."""
+    last = s.get("last_cycle")
+    if not last: return None
+    try: prev = datetime.fromisoformat(last)
+    except Exception: return None
+    if prev.tzinfo is None: prev = prev.replace(tzinfo=ROME)
+    return (t - prev.astimezone(timezone.utc)).total_seconds()
+
+def trim_equity(s, t):
+    """Lascia gli ultimi EQUITY_KEEP_DAYS giorni. Ordini, chiuse e `daily` restano: il report li usa."""
+    cutoff = (t.astimezone(ROME) - timedelta(days=EQUITY_KEEP_DAYS)).date().isoformat()
+    s["equity"] = [x for x in s.get("equity") or [] if str(x.get("time", ""))[:10] >= cutoff]
 
 # ---------------------------------------------------------------- stato
 def new_state():
@@ -357,7 +373,10 @@ def cycle(s):
         return float(sub.iloc[-1]) if len(sub) else fx
 
     events = []
-    # ---- 0) recupero delle barre 1h perse (computer sospeso)
+    # ---- 0) recupero delle barre 1h perse (buco più lungo dell'intervallo, es. tra due corse di Actions)
+    gap = gap_seconds(s, t)
+    if gap is not None and gap > INTERVAL:
+        log.info("ultimo ciclo %.0f min fa (intervallo %d min): recupero delle barre 1h perse", gap / 60, INTERVAL // 60)
     try: events += catch_up(s, quotes, fx_at, tradable, t)
     except Exception:
         log.error("recupero barre fallito, ciclo annullato:\n%s", traceback.format_exc()); s["cycles"] -= 1; raise
@@ -406,6 +425,7 @@ def cycle(s):
     eq = s["cash"] + mtm
     daily_check(s, t, eq)          # ricontrollo dopo eventuali acquisti (commissioni)
     s["equity"].append(dict(time=iso(t), equity=round(eq, 4), cash=round(s["cash"], 4), open=len(s["positions"])))
+    trim_equity(s, t)
     s["fx_last"] = fx or s.get("fx_last"); s["last_cycle"] = iso(t)
     st = {tk: ("aperto" if q["open"] else "chiuso") + ("" if q["fresh"] or not q["open"] else "/dato vecchio") for tk, q in quotes.items()}
     dd = s.get("daily") or {}
@@ -425,17 +445,33 @@ def setup_log(console):
     logging.basicConfig(level=logging.INFO, handlers=h, format="%(asctime)s %(levelname)s %(message)s")
     logging.getLogger("yfinance").setLevel(logging.CRITICAL)
 
+def write_last_run(s, events):
+    """Una riga sull'ultimo ciclo: va in git al posto dei log."""
+    eq = s["equity"][-1]["equity"] if s.get("equity") else s["cash"]
+    try: t = datetime.fromisoformat(s.get("last_cycle") or "")
+    except Exception: t = now_utc()
+    blocked = "ATTIVO" if daily_blocked_now(s, t) else "no"
+    line = (f"{s.get('last_cycle')} | ciclo {s.get('cycles')} | equity {eq:.2f} EUR | "
+            f"cassa {s['cash']:.2f} | posizioni {len(s['positions'])} | "
+            f"operazioni {len(events)} | blocco {blocked}\n")
+    with open(LAST_RUN, "w") as f: f.write(line)
+
 def run_once(lockf):
+    """Un ciclo. Se l'ultimo ciclo è più vecchio di INTERVAL, catch_up rielabora le barre 1h perse."""
     s = load_state()
-    try: cycle(s)
+    try: events = cycle(s)
     except Exception:
-        log.error("ciclo fallito, stato non modificato:\n%s", traceback.format_exc()); return
+        log.error("ciclo fallito, stato non modificato:\n%s", traceback.format_exc()); return False
+    write_last_run(s, events)
     save_state(s)
+    return True
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--once", action="store_true"); ap.add_argument("--loop", action="store_true")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--once", action="store_true", help="un ciclo e poi esce; recupero barre se l'ultimo ciclo è più vecchio dell'intervallo")
+    ap.add_argument("--loop", action="store_true", help="ripete il ciclo ogni INTERVAL secondi")
     a = ap.parse_args()
-    setup_log(console=a.once)
+    setup_log(console=not a.loop)
     lockf = open(LOCKFILE, "w")
     try: fcntl.flock(lockf, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError: print("un'altra istanza è già attiva"); sys.exit(1)
@@ -445,8 +481,8 @@ def main():
         while True:
             t0 = time.time(); run_once(lockf)
             time.sleep(max(60, INTERVAL - (time.time() - t0)))
-    else:
-        run_once(lockf)
+    else:   # --once, o nessun flag: un solo ciclo
+        if not run_once(lockf): sys.exit(1)
 
 if __name__ == "__main__":
     main()

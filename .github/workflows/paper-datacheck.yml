@@ -5,7 +5,9 @@ name: Paper data check
 on:
   push:
     paths:
-      - "paper/**"
+      # Non paper/**: il salvataggio di state.json ogni 15 minuti non deve rilanciare Yahoo.
+      - "paper/*.py"
+      - "paper/requirements.txt"
       - ".github/workflows/paper-datacheck.yml"
   workflow_dispatch:
 

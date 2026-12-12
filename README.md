@@ -58,3 +58,6 @@ Test: `python -m unittest tests.test_desk`
 ## Limiti
 Le meme coin sono il mercato più rischioso: molti token crollano o sono truffe. Qui si muovono solo soldi finti.
 Lo slittamento è una stima (pool 50/50) e le commissioni sono fissate all'1% per lato. RugCheck è un servizio gratuito e può non rispondere: in quel caso il token viene scartato.
+
+## Paper trading (altro bot)
+Nella cartella `paper/` c'è un secondo bot, anche lui solo con soldi finti e senza broker: crypto, azioni USA ed ETF, un ciclo ogni 15 minuti. Si legge `paper/README.md`. Il suo stato è `paper/state.json`, separato da questo desk.
