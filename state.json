@@ -25,12 +25,27 @@
    "realized_eur": 0.0,
    "exits": 0,
    "no_signal": 22
+  },
+  "2026-12-13": {
+   "candidates": 81,
+   "vetoed": {
+    "eta_pool": 27,
+    "liquidita": 40,
+    "volume24h": 4,
+    "prezzo_zero": 1
+   },
+   "signals": 0,
+   "entries": 0,
+   "expired": 0,
+   "realized_eur": 0.0,
+   "exits": 0,
+   "no_signal": 9
   }
  },
  "seen": {},
- "cycles": 10,
- "last_cycle": "2026-12-12T23:54:12+01:00",
- "last_cycle_ts": 1797116052.0003324,
+ "cycles": 11,
+ "last_cycle": "2026-12-13T10:41:55+01:00",
+ "last_cycle_ts": 1797154915.5699334,
  "fx_last": 1.078300440166837,
  "paused_reason": null,
  "signals_at": {
