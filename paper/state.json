@@ -1,8 +1,8 @@
 {
  "created": "2026-12-04T22:06:06+01:00",
  "capital": 400.0,
- "cash": 89.26801096936572,
- "fees": 7.0,
+ "cash": 276.8728109693657,
+ "fees": 9.0,
  "positions": [
   {
    "id": "BTC-EUR-202612061743",
@@ -11,7 +11,7 @@
    "ccy": "EUR",
    "entry_time": "2026-12-06T18:43:28+01:00",
    "entry_bar": "2026-12-06T16:00:00+00:00",
-   "last_bar": "2026-12-13T09:00:00+00:00",
+   "last_bar": "2026-12-15T03:00:00+00:00",
    "entry": 43227.228575,
    "fx_entry": 1.0,
    "qty0": 0.002290223159419838,
@@ -35,80 +35,9 @@
    "cash_in": 99.0,
    "cash_out": 0.0,
    "fees": 1.0,
-   "last_price": 44720.165,
-   "last_price_time": "2026-12-13T11:00:18+01:00",
+   "last_price": 42055.425,
+   "last_price_time": "2026-12-15T05:00:01+01:00",
    "signal": "breakout: chiusura 1h 43255.6797 = massimo 20 barre, +4.08% sopra media 50"
-  },
-  {
-   "id": "ETH-EUR-202612061743",
-   "ticker": "ETH-EUR",
-   "cat": "crypto",
-   "ccy": "EUR",
-   "entry_time": "2026-12-06T18:43:28+01:00",
-   "entry_bar": "2026-12-06T16:00:00+00:00",
-   "last_bar": "2026-12-13T09:00:00+00:00",
-   "entry": 1340.9640499999998,
-   "fx_entry": 1.0,
-   "qty0": 0.07382748254884239,
-   "qty": 0.07382748254884239,
-   "atr0": 26.10469482397609,
-   "stop": 1287.3254879999997,
-   "stop0": 1287.3254879999997,
-   "highest": 1402.56005859375,
-   "targets": [
-    [
-     1475.0604549999998,
-     0.5
-    ],
-    [
-     1609.1568599999998,
-     0.25
-    ]
-   ],
-   "t_done": 0,
-   "first_partial": false,
-   "cash_in": 99.0,
-   "cash_out": 0.0,
-   "fees": 1.0,
-   "last_price": 1379.06,
-   "last_price_time": "2026-12-13T11:00:18+01:00",
-   "signal": "breakout: chiusura 1h 1346.0900 = massimo 20 barre, +3.98% sopra media 50"
-  },
-  {
-   "id": "SOL-EUR-202612121100",
-   "ticker": "SOL-EUR",
-   "cat": "crypto",
-   "ccy": "EUR",
-   "entry_time": "2026-12-12T12:00:00+01:00",
-   "entry_bar": "2026-12-12T10:00:00+00:00",
-   "last_bar": "2026-12-13T09:00:00+00:00",
-   "entry": 53.97460015296936,
-   "fx_entry": 1.0,
-   "qty0": 1.834196079626791,
-   "qty": 1.834196079626791,
-   "atr0": 0.4413090211135269,
-   "stop": 51.81561614685059,
-   "stop0": 51.81561614685059,
-   "highest": 54.0,
-   "targets": [
-    [
-     59.3720601682663,
-     0.5
-    ],
-    [
-     64.76952018356323,
-     0.25
-    ]
-   ],
-   "t_done": 0,
-   "first_partial": false,
-   "cash_in": 99.0,
-   "cash_out": 0.0,
-   "fees": 1.0,
-   "last_price": 53.84,
-   "last_price_time": "2026-12-13T11:00:18+01:00",
-   "signal": "breakout: chiusura 1h 53.8400 = massimo 20 barre, +0.31% sopra media 50 (recupero)",
-   "recupero": true
   }
  ],
  "closed": [
@@ -185,6 +114,83 @@
    "last_price_time": "2026-12-11T04:00:00+01:00",
    "signal": "breakout: chiusura 1h 55.6400 = massimo 20 barre, +2.15% sopra media 50",
    "exit_time": "2026-12-11T05:00:00+01:00",
+   "pnl_eur": -6.1976,
+   "pnl_pct": -6.26
+  },
+  {
+   "id": "ETH-EUR-202612061743",
+   "ticker": "ETH-EUR",
+   "cat": "crypto",
+   "ccy": "EUR",
+   "entry_time": "2026-12-06T18:43:28+01:00",
+   "entry_bar": "2026-12-06T16:00:00+00:00",
+   "last_bar": "2026-12-14T21:00:00+00:00",
+   "entry": 1340.9640499999998,
+   "fx_entry": 1.0,
+   "qty0": 0.07382748254884239,
+   "qty": 0.0,
+   "atr0": 26.10469482397609,
+   "stop": 1287.3254879999997,
+   "stop0": 1287.3254879999997,
+   "highest": 1402.56005859375,
+   "targets": [
+    [
+     1475.0604549999998,
+     0.5
+    ],
+    [
+     1609.1568599999998,
+     0.25
+    ]
+   ],
+   "t_done": 0,
+   "first_partial": false,
+   "cash_in": 99.0,
+   "cash_out": 94.80239999999999,
+   "fees": 2.0,
+   "last_price": 1325.449951171875,
+   "last_price_time": "2026-12-14T23:00:00+01:00",
+   "signal": "breakout: chiusura 1h 1346.0900 = massimo 20 barre, +3.98% sopra media 50",
+   "exit_time": "2026-12-15T00:00:00+01:00",
+   "pnl_eur": -6.1976,
+   "pnl_pct": -6.26
+  },
+  {
+   "id": "SOL-EUR-202612121100",
+   "ticker": "SOL-EUR",
+   "cat": "crypto",
+   "ccy": "EUR",
+   "entry_time": "2026-12-12T12:00:00+01:00",
+   "entry_bar": "2026-12-12T10:00:00+00:00",
+   "last_bar": "2026-12-14T21:00:00+00:00",
+   "entry": 53.97460015296936,
+   "fx_entry": 1.0,
+   "qty0": 1.834196079626791,
+   "qty": 0.0,
+   "atr0": 0.4413090211135269,
+   "stop": 51.81561614685059,
+   "stop0": 51.81561614685059,
+   "highest": 54.0,
+   "targets": [
+    [
+     59.3720601682663,
+     0.5
+    ],
+    [
+     64.76952018356323,
+     0.25
+    ]
+   ],
+   "t_done": 0,
+   "first_partial": false,
+   "cash_in": 99.0,
+   "cash_out": 94.8024,
+   "fees": 2.0,
+   "last_price": 52.66999816894531,
+   "last_price_time": "2026-12-14T23:00:00+01:00",
+   "signal": "breakout: chiusura 1h 53.8400 = massimo 20 barre, +0.31% sopra media 50 (recupero)",
+   "recupero": true,
+   "exit_time": "2026-12-15T00:00:00+01:00",
    "pnl_eur": -6.1976,
    "pnl_pct": -6.26
   }
@@ -288,6 +294,36 @@
    "eur": 99.0,
    "fee": 1.0,
    "reason": "breakout: chiusura 1h 53.8400 = massimo 20 barre, +0.31% sopra media 50 (recupero)",
+   "pos_id": "SOL-EUR-202612121100",
+   "recupero": true
+  },
+  {
+   "time": "2026-12-15T00:00:00+01:00",
+   "side": "SELL",
+   "ticker": "ETH-EUR",
+   "cat": "crypto",
+   "qty": 0.07382748254884239,
+   "price": 1284.1071742799998,
+   "ccy": "EUR",
+   "fx": 1.0,
+   "eur": 94.8024,
+   "fee": 1.0,
+   "reason": "stop iniziale (recupero)",
+   "pos_id": "ETH-EUR-202612061743",
+   "recupero": true
+  },
+  {
+   "time": "2026-12-15T00:00:00+01:00",
+   "side": "SELL",
+   "ticker": "SOL-EUR",
+   "cat": "crypto",
+   "qty": 1.834196079626791,
+   "price": 51.68607710648347,
+   "ccy": "EUR",
+   "fx": 1.0,
+   "eur": 94.8024,
+   "fee": 1.0,
+   "reason": "stop iniziale (recupero)",
    "pos_id": "SOL-EUR-202612121100",
    "recupero": true
   }
@@ -520,23 +556,29 @@
    "equity": 392.2528,
    "cash": 89.268,
    "open": 3
+  },
+  {
+   "time": "2026-12-15T05:00:01+01:00",
+   "equity": 373.1891,
+   "cash": 276.8728,
+   "open": 1
   }
  ],
  "last_bar": {
-  "BTC-EUR": "2026-12-13T09:00:00+00:00",
-  "ETH-EUR": "2026-12-13T09:00:00+00:00",
-  "SOL-EUR": "2026-12-13T09:00:00+00:00",
-  "AAPL": "2026-12-11T20:30:00+00:00",
-  "NVDA": "2026-12-11T20:30:00+00:00",
-  "MSFT": "2026-12-11T20:30:00+00:00",
-  "AMZN": "2026-12-11T20:30:00+00:00",
-  "TSLA": "2026-12-11T20:30:00+00:00",
-  "VWCE.DE": "2026-12-11T16:00:00+00:00",
-  "SXRV.DE": "2026-12-11T16:00:00+00:00",
-  "IS3N.DE": "2026-12-11T16:00:00+00:00"
+  "BTC-EUR": "2026-12-15T03:00:00+00:00",
+  "ETH-EUR": "2026-12-15T03:00:00+00:00",
+  "SOL-EUR": "2026-12-15T03:00:00+00:00",
+  "AAPL": "2026-12-14T20:30:00+00:00",
+  "NVDA": "2026-12-14T20:30:00+00:00",
+  "MSFT": "2026-12-14T20:30:00+00:00",
+  "AMZN": "2026-12-14T20:30:00+00:00",
+  "TSLA": "2026-12-14T20:30:00+00:00",
+  "VWCE.DE": "2026-12-14T16:00:00+00:00",
+  "SXRV.DE": "2026-12-14T16:00:00+00:00",
+  "IS3N.DE": "2026-12-14T16:00:00+00:00"
  },
- "cycles": 38,
- "last_cycle": "2026-12-13T11:00:18+01:00",
+ "cycles": 39,
+ "last_cycle": "2026-12-15T05:00:01+01:00",
  "errors": [
   {
    "time": "2026-12-05T11:23:48+01:00",
@@ -544,16 +586,16 @@
    "err": "nessun dato"
   }
  ],
- "fx_last": 1.079097867012024,
+ "fx_last": 1.0741138458251953,
  "daily": {
-  "day": "2026-12-13",
-  "start_time": "2026-12-13T00:28:24+01:00",
-  "start_equity": 390.1732,
+  "day": "2026-12-15",
+  "start_time": "2026-12-15T01:00:00+01:00",
+  "start_equity": 373.4506,
   "blocked": false,
   "blocked_at": null,
   "limit_eur": 12.0,
-  "equity": 392.2528,
-  "loss": -2.0796,
-  "min_equity": 387.2121
+  "equity": 373.1891,
+  "loss": 0.2615,
+  "min_equity": 373.1891
  }
 }
