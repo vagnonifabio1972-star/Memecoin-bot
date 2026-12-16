@@ -57,31 +57,29 @@
    "no_signal": 27
   },
   "2026-12-16": {
-   "candidates": 80,
+   "candidates": 154,
    "vetoed": {
-    "eta_pool": 37,
-    "liquidita": 24,
-    "volume24h": 4,
-    "prezzo_fermo": 1,
-    "prezzo_zero": 1
+    "eta_pool": 62,
+    "liquidita": 54,
+    "volume24h": 6,
+    "prezzo_fermo": 2,
+    "prezzo_zero": 3
    },
    "signals": 0,
    "entries": 0,
    "expired": 0,
    "realized_eur": 0.0,
    "exits": 0,
-   "no_signal": 13
+   "no_signal": 27
   }
  },
  "seen": {},
- "cycles": 14,
- "last_cycle": "2026-12-16T01:12:20+01:00",
- "last_cycle_ts": 1797379940.0853221,
- "fx_last": 1.0759815032211206,
+ "cycles": 15,
+ "last_cycle": "2026-12-16T12:45:21+01:00",
+ "last_cycle_ts": 1797421521.5863056,
+ "fx_last": 1.070356680837083,
  "paused_reason": null,
- "signals_at": {
-  "GM8EysYT8NRSsoULdeYShbRsUdhoUoiB9EN4eW3YETCH": 1797307198.0965953
- },
+ "signals_at": {},
  "last_api_errors": {},
  "fx_src": "coinbase"
 }
