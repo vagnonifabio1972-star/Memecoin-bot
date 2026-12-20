@@ -35,8 +35,8 @@
    "cash_in": 99.0,
    "cash_out": 0.0,
    "fees": 1.0,
-   "last_price": 44240.85,
-   "last_price_time": "2026-12-19T22:40:42+01:00",
+   "last_price": 43987.69,
+   "last_price_time": "2026-12-20T01:10:03+01:00",
    "signal": "breakout: chiusura 1h 42151.4102 = massimo 20 barre, +1.59% sopra media 50 (recupero)",
    "recupero": true
   },
@@ -71,8 +71,8 @@
    "cash_in": 99.0,
    "cash_out": 54.31387500000001,
    "fees": 2.0,
-   "last_price": 1462.33,
-   "last_price_time": "2026-12-19T22:40:42+01:00",
+   "last_price": 1460.98,
+   "last_price_time": "2026-12-20T01:10:03+01:00",
    "signal": "breakout: chiusura 1h 1301.9301 = massimo 20 barre, +1.46% sopra media 50 (recupero)",
    "recupero": true
   },
@@ -107,8 +107,8 @@
    "cash_in": 99.0,
    "cash_out": 0.0,
    "fees": 1.0,
-   "last_price": 56.46,
-   "last_price_time": "2026-12-19T22:40:42+01:00",
+   "last_price": 56.35,
+   "last_price_time": "2026-12-20T01:10:03+01:00",
    "signal": "breakout: chiusura 1h 51.8800 = massimo 20 barre, +0.93% sopra media 50 (recupero)",
    "recupero": true
   },
@@ -982,6 +982,12 @@
    "equity": 387.5784,
    "cash": 53.3139,
    "open": 4
+  },
+  {
+   "time": "2026-12-20T01:10:03+01:00",
+   "equity": 386.7247,
+   "cash": 53.3139,
+   "open": 4
   }
  ],
  "last_bar": {
@@ -997,8 +1003,8 @@
   "SXRV.DE": "2026-12-18T16:00:00+00:00",
   "IS3N.DE": "2026-12-18T16:00:00+00:00"
  },
- "cycles": 58,
- "last_cycle": "2026-12-19T22:40:42+01:00",
+ "cycles": 59,
+ "last_cycle": "2026-12-20T01:10:03+01:00",
  "errors": [
   {
    "time": "2026-12-05T11:23:48+01:00",
@@ -1008,14 +1014,14 @@
  ],
  "fx_last": 1.067121982574463,
  "daily": {
-  "day": "2026-12-19",
-  "start_time": "2026-12-19T00:10:00+01:00",
-  "start_equity": 378.2984,
+  "day": "2026-12-20",
+  "start_time": "2026-12-20T01:10:03+01:00",
+  "start_equity": 387.5784,
   "blocked": false,
   "blocked_at": null,
   "limit_eur": 12.0,
-  "equity": 387.5784,
-  "loss": -9.28,
-  "min_equity": 378.041
+  "equity": 386.7247,
+  "loss": 0.8537,
+  "min_equity": 386.7247
  }
 }
