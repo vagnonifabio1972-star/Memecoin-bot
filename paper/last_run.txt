@@ -1,1 +1,1 @@
-2026-12-20T06:18:53+01:00 | ciclo 60 | equity 383.26 EUR | cassa 53.31 | posizioni 4 | operazioni 0 | blocco no
+2026-12-20T11:56:05+01:00 | ciclo 61 | equity 384.45 EUR | cassa 53.31 | posizioni 4 | operazioni 0 | blocco no
