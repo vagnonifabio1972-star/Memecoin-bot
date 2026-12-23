@@ -175,34 +175,34 @@
    "no_signal": 51
   },
   "2026-12-23": {
-   "candidates": 315,
+   "candidates": 399,
    "vetoed": {
-    "liquidita": 130,
-    "eta_pool": 121,
-    "prezzo_zero": 9,
-    "volume24h": 11,
+    "liquidita": 158,
+    "eta_pool": 160,
+    "prezzo_zero": 12,
+    "volume24h": 12,
     "eta_sconosciuta": 2,
-    "prezzo_fermo": 1
+    "prezzo_fermo": 2
    },
-   "signals": 3,
+   "signals": 5,
    "entries": 0,
    "expired": 0,
    "realized_eur": 0.0,
    "exits": 0,
-   "no_signal": 38
+   "no_signal": 48
   }
  },
  "seen": {},
- "cycles": 48,
- "last_cycle": "2026-12-23T18:39:10+01:00",
- "last_cycle_ts": 1798047550.6729343,
- "fx_last": 1.0675408217120959,
+ "cycles": 49,
+ "last_cycle": "2026-12-23T23:12:42+01:00",
+ "last_cycle_ts": 1798063962.9706476,
+ "fx_last": 1.0675073107302484,
  "paused_reason": null,
  "signals_at": {
-  "BvGMfvBGvrRp27FGy8fRKZSom8gVXx5zT3c6v6Dwpump": 1797963700.4674642,
   "6beEYCVeDAYhyPJYDt6rXz7KUEfhsTyUh5aAxUmaP4Bv": 1797996496.1635773,
-  "Bwwc9n2mPn1k5rGv6UjAudiPPYmQpSzYevddjdmHpump": 1798022735.7127516,
-  "F1GWmp725bKSEuMkc2sqiMyrzR3WqdbsGsmYoR1mpump": 1798047550.6729343
+  "Bwwc9n2mPn1k5rGv6UjAudiPPYmQpSzYevddjdmHpump": 1798063962.9706476,
+  "F1GWmp725bKSEuMkc2sqiMyrzR3WqdbsGsmYoR1mpump": 1798047550.6729343,
+  "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS": 1798063962.9706476
  },
  "last_api_errors": {},
  "fx_src": "coinbase"
