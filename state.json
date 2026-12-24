@@ -190,13 +190,29 @@
    "realized_eur": 0.0,
    "exits": 0,
    "no_signal": 48
+  },
+  "2026-12-24": {
+   "candidates": 85,
+   "vetoed": {
+    "prezzo_zero": 6,
+    "eta_pool": 34,
+    "liquidita": 29,
+    "prezzo_fermo": 1,
+    "volume24h": 2
+   },
+   "signals": 0,
+   "entries": 0,
+   "expired": 0,
+   "realized_eur": 0.0,
+   "exits": 0,
+   "no_signal": 13
   }
  },
  "seen": {},
- "cycles": 49,
- "last_cycle": "2026-12-23T23:12:42+01:00",
- "last_cycle_ts": 1798063962.9706476,
- "fx_last": 1.0675073107302484,
+ "cycles": 50,
+ "last_cycle": "2026-12-24T03:41:25+01:00",
+ "last_cycle_ts": 1798080085.1677475,
+ "fx_last": 1.0688895782334757,
  "paused_reason": null,
  "signals_at": {
   "6beEYCVeDAYhyPJYDt6rXz7KUEfhsTyUh5aAxUmaP4Bv": 1797996496.1635773,
