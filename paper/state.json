@@ -35,8 +35,8 @@
    "cash_in": 99.0,
    "cash_out": 54.31387500000001,
    "fees": 2.0,
-   "last_price": 45077.7,
-   "last_price_time": "2026-12-24T21:12:46+01:00",
+   "last_price": 45989.73,
+   "last_price_time": "2026-12-25T01:22:42+01:00",
    "signal": "breakout: chiusura 1h 42151.4102 = massimo 20 barre, +1.59% sopra media 50 (recupero)",
    "recupero": true
   },
@@ -1488,6 +1488,12 @@
    "equity": 371.8004,
    "cash": 53.3139,
    "open": 4
+  },
+  {
+   "time": "2026-12-25T01:22:42+01:00",
+   "equity": 372.851,
+   "cash": 53.3139,
+   "open": 4
   }
  ],
  "last_bar": {
@@ -1503,8 +1509,8 @@
   "SXRV.DE": "2026-12-23T16:00:00+00:00",
   "IS3N.DE": "2026-12-23T16:00:00+00:00"
  },
- "cycles": 79,
- "last_cycle": "2026-12-24T21:12:46+01:00",
+ "cycles": 80,
+ "last_cycle": "2026-12-25T01:22:42+01:00",
  "errors": [
   {
    "time": "2026-12-05T11:23:48+01:00",
@@ -1512,16 +1518,16 @@
    "err": "nessun dato"
   }
  ],
- "fx_last": 1.070778489112854,
+ "fx_last": 1.0708931684494019,
  "daily": {
-  "day": "2026-12-24",
-  "start_time": "2026-12-24T01:00:00+01:00",
-  "start_equity": 368.0882,
+  "day": "2026-12-25",
+  "start_time": "2026-12-25T01:22:42+01:00",
+  "start_equity": 371.8004,
   "blocked": false,
   "blocked_at": null,
   "limit_eur": 12.0,
-  "equity": 371.8004,
-  "loss": -3.7122,
-  "min_equity": 367.9834
+  "equity": 372.851,
+  "loss": -1.0506,
+  "min_equity": 372.851
  }
 }
