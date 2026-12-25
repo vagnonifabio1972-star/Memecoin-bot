@@ -1,1 +1,1 @@
-2026-12-25T15:15:54+01:00 | ciclo 82 | equity 372.94 EUR | cassa 53.31 | posizioni 4 | operazioni 0 | blocco no
+2026-12-25T20:57:06+01:00 | ciclo 83 | equity 372.56 EUR | cassa 53.31 | posizioni 4 | operazioni 0 | blocco no
