@@ -1,1 +1,1 @@
-2026-12-25T09:17:32+01:00 | ciclo 55 | candidati 75 | veti 61 | segnali 1 | ingressi 0 | uscite 0 | scaduti 0 | recupero 0 | equity 400.00 EUR | cassa 400.00 | posizioni 0
+2026-12-25T16:50:28+01:00 | ciclo 56 | candidati 71 | veti 59 | segnali 0 | ingressi 0 | uscite 0 | scaduti 0 | recupero 0 | equity 400.00 EUR | cassa 400.00 | posizioni 0
