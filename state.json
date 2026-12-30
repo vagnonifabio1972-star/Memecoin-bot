@@ -7,23 +7,6 @@
  "closed": [],
  "fills": [],
  "days": {
-  "2026-12-16": {
-   "candidates": 236,
-   "vetoed": {
-    "eta_pool": 98,
-    "liquidita": 79,
-    "volume24h": 10,
-    "prezzo_fermo": 3,
-    "prezzo_zero": 3,
-    "ticker_copiato": 1
-   },
-   "signals": 0,
-   "entries": 0,
-   "expired": 0,
-   "realized_eur": 0.0,
-   "exits": 0,
-   "no_signal": 42
-  },
   "2026-12-17": {
    "candidates": 388,
    "vetoed": {
@@ -241,17 +224,31 @@
    "realized_eur": 0.0,
    "exits": 0,
    "no_signal": 32
+  },
+  "2026-12-30": {
+   "candidates": 89,
+   "vetoed": {
+    "eta_pool": 38,
+    "liquidita": 35,
+    "ticker_copiato": 1,
+    "volume24h": 2,
+    "prezzo_zero": 1
+   },
+   "signals": 0,
+   "entries": 0,
+   "expired": 0,
+   "realized_eur": 0.0,
+   "exits": 0,
+   "no_signal": 12
   }
  },
  "seen": {},
- "cycles": 73,
- "last_cycle": "2026-12-29T21:11:49+01:00",
- "last_cycle_ts": 1798575109.6500244,
- "fx_last": 1.062440533134271,
+ "cycles": 74,
+ "last_cycle": "2026-12-30T02:21:11+01:00",
+ "last_cycle_ts": 1798593671.4602573,
+ "fx_last": 1.0628739555288056,
  "paused_reason": null,
- "signals_at": {
-  "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump": 1798493999.5050025
- },
+ "signals_at": {},
  "last_api_errors": {},
  "fx_src": "coinbase"
 }
