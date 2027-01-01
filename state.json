@@ -226,27 +226,27 @@
    "no_signal": 54
   },
   "2027-01-01": {
-   "candidates": 150,
+   "candidates": 226,
    "vetoed": {
-    "liquidita": 84,
+    "liquidita": 121,
     "prezzo_fermo": 3,
-    "eta_pool": 35,
-    "prezzo_zero": 2,
-    "volume24h": 1
+    "eta_pool": 57,
+    "prezzo_zero": 6,
+    "volume24h": 3
    },
    "signals": 3,
    "entries": 0,
    "expired": 0,
    "realized_eur": 0.0,
    "exits": 0,
-   "no_signal": 22
+   "no_signal": 33
   }
  },
  "seen": {},
- "cycles": 83,
- "last_cycle": "2027-01-01T12:30:16+01:00",
- "last_cycle_ts": 1798803016.8609233,
- "fx_last": 1.0542343359020132,
+ "cycles": 84,
+ "last_cycle": "2027-01-01T19:59:17+01:00",
+ "last_cycle_ts": 1798829957.0678654,
+ "fx_last": 1.0542323346033449,
  "paused_reason": null,
  "signals_at": {
   "FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump": 1798803016.8609233,
