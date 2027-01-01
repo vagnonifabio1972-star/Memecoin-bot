@@ -7,23 +7,6 @@
  "closed": [],
  "fills": [],
  "days": {
-  "2026-12-18": {
-   "candidates": 301,
-   "vetoed": {
-    "liquidita": 111,
-    "eta_pool": 126,
-    "prezzo_zero": 3,
-    "volume24h": 13,
-    "prezzo_fermo": 2,
-    "eta_sconosciuta": 1
-   },
-   "signals": 1,
-   "entries": 0,
-   "expired": 0,
-   "realized_eur": 0.0,
-   "exits": 0,
-   "no_signal": 44
-  },
   "2026-12-19": {
    "candidates": 460,
    "vetoed": {
@@ -241,16 +224,31 @@
    "realized_eur": 0.0,
    "exits": 0,
    "no_signal": 54
+  },
+  "2027-01-01": {
+   "candidates": 67,
+   "vetoed": {
+    "liquidita": 43,
+    "prezzo_fermo": 2,
+    "eta_pool": 9,
+    "prezzo_zero": 1
+   },
+   "signals": 1,
+   "entries": 0,
+   "expired": 0,
+   "realized_eur": 0.0,
+   "exits": 0,
+   "no_signal": 11
   }
  },
  "seen": {},
- "cycles": 81,
- "last_cycle": "2026-12-31T23:49:44+01:00",
- "last_cycle_ts": 1798757384.4049983,
- "fx_last": 1.0542693742417992,
+ "cycles": 82,
+ "last_cycle": "2027-01-01T04:20:43+01:00",
+ "last_cycle_ts": 1798773643.069269,
+ "fx_last": 1.054232202690997,
  "paused_reason": null,
  "signals_at": {
-  "FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump": 1798683876.2074418
+  "FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump": 1798773643.069269
  },
  "last_api_errors": {},
  "fx_src": "coinbase"
