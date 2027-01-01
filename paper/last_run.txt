@@ -1,1 +1,1 @@
-2027-01-01T04:20:15+01:00 | ciclo 108 | equity 372.02 EUR | cassa 5.19 | posizioni 4 | operazioni 0 | blocco no
+2027-01-01T12:28:30+01:00 | ciclo 109 | equity 372.02 EUR | cassa 5.19 | posizioni 4 | operazioni 0 | blocco no
