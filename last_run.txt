@@ -1,1 +1,1 @@
-2027-01-01T19:59:17+01:00 | ciclo 84 | candidati 76 | veti 65 | segnali 0 | ingressi 0 | uscite 0 | scaduti 0 | recupero 0 | equity 400.00 EUR | cassa 400.00 | posizioni 0
+2027-01-02T01:34:28+01:00 | ciclo 85 | candidati 87 | veti 77 | segnali 0 | ingressi 0 | uscite 0 | scaduti 0 | recupero 0 | equity 400.00 EUR | cassa 400.00 | posizioni 0

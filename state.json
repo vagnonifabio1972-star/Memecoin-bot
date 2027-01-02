@@ -7,23 +7,6 @@
  "closed": [],
  "fills": [],
  "days": {
-  "2026-12-19": {
-   "candidates": 460,
-   "vetoed": {
-    "eta_pool": 171,
-    "liquidita": 178,
-    "volume24h": 19,
-    "eta_sconosciuta": 1,
-    "prezzo_zero": 7,
-    "prezzo_fermo": 3
-   },
-   "signals": 2,
-   "entries": 0,
-   "expired": 0,
-   "realized_eur": 0.0,
-   "exits": 0,
-   "no_signal": 79
-  },
   "2026-12-20": {
    "candidates": 451,
    "vetoed": {
@@ -240,13 +223,28 @@
    "realized_eur": 0.0,
    "exits": 0,
    "no_signal": 33
+  },
+  "2027-01-02": {
+   "candidates": 87,
+   "vetoed": {
+    "eta_pool": 28,
+    "liquidita": 44,
+    "volume24h": 1,
+    "prezzo_zero": 4
+   },
+   "signals": 0,
+   "entries": 0,
+   "expired": 0,
+   "realized_eur": 0.0,
+   "exits": 0,
+   "no_signal": 10
   }
  },
  "seen": {},
- "cycles": 84,
- "last_cycle": "2027-01-01T19:59:17+01:00",
- "last_cycle_ts": 1798829957.0678654,
- "fx_last": 1.0542323346033449,
+ "cycles": 85,
+ "last_cycle": "2027-01-02T01:34:28+01:00",
+ "last_cycle_ts": 1798850068.7529788,
+ "fx_last": 1.0545510012700117,
  "paused_reason": null,
  "signals_at": {
   "FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump": 1798803016.8609233,
